@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import { SITE_TITLE } from '../../consts';
+
+const posts = (await getCollection('products')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`products — ${SITE_TITLE}`}
+			description="Notes on small open-source tools for AI coding agents."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1 class="section-label">## products</h1>
+			<ul>
+				{
+					posts.map((post) => (
+						<li>
+							<a href={`/products/${post.id}/`}>
+								<span class="post-title">{post.data.title}</span>
+								<span class="post-date">
+									<FormattedDate date={post.data.pubDate} />
+								</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.section-label {
+		font-size: 0.875em;
+		font-weight: 400;
+		color: var(--fg-subtle);
+		line-height: inherit;
+		margin: 0 0 1em 0;
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	ul li {
+		border-bottom: 1px solid var(--border);
+	}
+	ul li:first-child {
+		border-top: 1px solid var(--border);
+	}
+	ul li a {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1em;
+		padding: 0.65em 0;
+		color: var(--fg);
+		text-decoration: none;
+	}
+	ul li a:hover {
+		text-decoration: none;
+	}
+	ul li a:hover .post-title {
+		color: var(--accent);
+	}
+	.post-title {
+		font-size: 0.9em;
+		flex: 1;
+		transition: color 0.15s;
+	}
+	.post-date {
+		font-size: 0.8em;
+		color: var(--fg-subtle);
+		white-space: nowrap;
+		flex-shrink: 0;
+	}
+	@media (max-width: 480px) {
+		ul li a {
+			flex-direction: column;
+			gap: 0.2em;
+		}
+	}
+</style>

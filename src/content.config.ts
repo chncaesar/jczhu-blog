@@ -19,4 +19,17 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const products = defineCollection({
+	// Product introduction posts, one file per article. Kept out of `blog` so the
+	// two sections list separately, while both feed the site RSS.
+	loader: glob({ base: './src/content/products', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		pubDate: z.coerce.date(),
+		product: z.string(),
+		draft: z.boolean().optional(),
+	}),
+});
+
+export const collections = { blog, products };

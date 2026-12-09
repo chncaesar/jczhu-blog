@@ -106,6 +106,37 @@ for (let index = 1; index < rssDates.length; index += 1) {
 const blogHtml = await readDist('blog/index.html');
 assert.equal(extractTag(blogHtml, 'h1'), '## posts', 'Blog index should expose ## posts as an h1.');
 
+const productsHtml = await readDist('products/index.html');
+assert.equal(
+	extractTag(productsHtml, 'h1'),
+	'## products',
+	'Products index should expose ## products as an h1.',
+);
+assert.ok(
+	productsHtml.includes('/products/opencode-plugin-memory-0-7-0/'),
+	'Products index should list the 0.7.0 article.',
+);
+
+const productPostHtml = await readDist('products/opencode-plugin-memory-0-7-0/index.html');
+assert.equal(
+	extractTag(productPostHtml, 'h1'),
+	'opencode-plugin-memory 0.7.0: memory that follows you across repos',
+	'Product article should expose its title as the only h1.',
+);
+assert.ok(
+	productPostHtml.includes('class="product"'),
+	'Product article should show which product it belongs to.',
+);
+
+assert.ok(
+	rssXml.includes('/products/opencode-plugin-memory-0-7-0/'),
+	'Site RSS should include product articles.',
+);
+assert.ok(
+	!blogHtml.includes('/products/'),
+	'Blog index should stay free of product articles.',
+);
+
 const aboutHtml = await readDist('about/index.html');
 assert.equal(
 	extractTag(aboutHtml, 'title'),
